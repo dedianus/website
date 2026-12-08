@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RUANG NGAJI.ID — Portal Bahan Ajar Digital PAI | SMKN 2 Luwu Timur</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans (Latin) & Amiri (Arab) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            arabic: ['"Amiri"', 'serif'],
+          },
+          colors: {
+            emeraldbrand: {
+              50: '#F0FDFA',
+              100: '#CCFBF1',
+              600: '#0D9488',
+              700: '#0F766E',
+              800: '#115E59',
+              900: '#134E4A',
+            },
+            goldbrand: {
+              100: '#FEF3C7',
+              400: '#FBBF24',
+              500: '#F59E0B',
+              600: '#D97706',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    .font-arab {
+      font-family: 'Amiri', serif;
+      line-height: 2.35;
+      direction: rtl;
+    }
+    /* Tajwid Color Coding */
+    .tajwid-active .tj-mad {
+      color: #DC2626;
+      background-color: #FEE2E2;
+      padding: 0 4px;
+      border-radius: 6px;
+    }
+    .tajwid-active .tj-idgham {
+      color: #16A34A;
+      background-color: #DCFCE7;
+      padding: 0 4px;
+      border-radius: 6px;
+    }
+    .tajwid-active .tj-ikhfa {
+      color: #2563EB;
+      background-color: #DBEAFE;
+      padding: 0 4px;
+      border-radius: 6px;
+    }
+    .tajwid-active .tj-izhar {
+      color: #D97706;
+      background-color: #FEF3C7;
+      padding: 0 4px;
+      border-radius: 6px;
+    }
+    .tajwid-active .tj-qalqalah {
+      color: #9333EA;
+      background-color: #F3E8FF;
+      padding: 0 4px;
+      border-radius: 6px;
+    }
+    /* Soundwave Animation */
+    @keyframes wavePulse {
+      0%, 100% { height: 8px; }
+      50% { height: 28px; }
+    }
+    .wave-bar {
+      width: 4px;
+      height: 10px;
+      background-color: #F59E0B;
+      border-radius: 9999px;
+      transition: height 0.2s ease;
+    }
+    .playing .wave-bar {
+      animation: wavePulse 0.9s infinite ease-in-out;
+    }
+    .playing .wave-bar:nth-child(2) { animation-delay: 0.15s; }
+    .playing .wave-bar:nth-child(3) { animation-delay: 0.3s; }
+    .playing .wave-bar:nth-child(4) { animation-delay: 0.45s; }
+    .playing .wave-bar:nth-child(5) { animation-delay: 0.6s; }
+    .playing .wave-bar:nth-child(6) { animation-delay: 0.2s; }
+    .playing .wave-bar:nth-child(7) { animation-delay: 0.5s; }
+
+    /* Fullscreen Quiz Mode */
+    .quiz-fullscreen {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 60 !important;
+      background-color: #F8FAFC !important;
+      overflow-y: auto !important;
+      padding: 1.25rem !important;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emeraldbrand-700 selection:text-white">
+
+  <!-- Toast Notification Banner (Replacing alert) -->
+  <div id="toastBox" class="fixed bottom-20 right-4 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-emeraldbrand-600 flex items-center gap-3 transition-all duration-300">
+    <i class="fa-solid fa-circle-check text-goldbrand-400 text-lg"></i>
+    <p id="toastMessage" class="text-sm font-medium"></p>
+  </div>
+
+  <!-- HEADER & NAVBAR -->
+  <header id="top" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Logo & Identity -->
+        <a href="#beranda" onclick="navigateTo('beranda')" class="flex items-center gap-3 group">
+          <!-- Custom SVG Logo: Open Quran Mushaf + Digital Audio Waves -->
+          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-emeraldbrand-700 to-emeraldbrand-900 flex items-center justify-center shadow-md group-hover:scale-105 transition">
+            <svg class="w-7 h-7" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Open Mushaf -->
+              <path d="M8 14C13 14 19 15.5 24 18.5C29 15.5 35 14 40 14V34C35 34 29 35.5 24 38.5C19 35.5 13 34 8 34V14Z" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M24 18.5V38.5" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Audio Waves -->
+              <path d="M18 10V12M24 7V13M30 10V12" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-extrabold text-lg sm:text-xl tracking-tight text-emeraldbrand-800">RUANG <span class="text-goldbrand-600">NGAJI.ID</span></span>
+            </div>
+            <p class="text-[11px] sm:text-xs font-medium text-slate-500">Portal Bahan Ajar PAI • SMKN 2 Luwu Timur</p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-1.5">
+          <button onclick="navigateTo('beranda')" data-nav="beranda" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold bg-emeraldbrand-700 text-white transition">Beranda</button>
+          <button onclick="navigateTo('katalog')" data-nav="katalog" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-emeraldbrand-50 hover:text-emeraldbrand-700 transition">Katalog E-Modul</button>
+          <button onclick="navigateTo('tajwid')" data-nav="tajwid" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-emeraldbrand-50 hover:text-emeraldbrand-700 transition">Pojok Tajwid & Murottal</button>
+          <button onclick="navigateTo('video')" data-nav="video" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-emeraldbrand-50 hover:text-emeraldbrand-700 transition">Galeri Video</button>
+          <button onclick="navigateTo('evaluasi')" data-nav="evaluasi" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-emeraldbrand-50 hover:text-emeraldbrand-700 transition">Kuis & Evaluasi</button>
+          <button onclick="navigateTo('guru')" data-nav="guru" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-emeraldbrand-50 hover:text-emeraldbrand-700 transition">Pojok Guru</button>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="lg:hidden p-3 rounded-xl bg-slate-100 text-slate-700 hover:bg-emeraldbrand-50 hover:text-emeraldbrand-700 focus:outline-none" aria-label="Buka Menu">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-2 pb-4 space-y-1.5 shadow-lg">
+      <button onclick="navigateTo('beranda'); toggleMobileMenu()" data-nav="beranda" class="nav-btn-mob w-full text-left px-4 py-3 rounded-xl text-sm font-semibold bg-emeraldbrand-700 text-white">Beranda</button>
+      <button onclick="navigateTo('katalog'); toggleMobileMenu()" data-nav="katalog" class="nav-btn-mob w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emeraldbrand-50">Katalog E-Modul (5 Elemen PAI)</button>
+      <button onclick="navigateTo('tajwid'); toggleMobileMenu()" data-nav="tajwid" class="nav-btn-mob w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emeraldbrand-50">Pojok Tajwid & Murottal</button>
+      <button onclick="navigateTo('video'); toggleMobileMenu()" data-nav="video" class="nav-btn-mob w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emeraldbrand-50">Galeri Video Pembelajaran</button>
+      <button onclick="navigateTo('evaluasi'); toggleMobileMenu()" data-nav="evaluasi" class="nav-btn-mob w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emeraldbrand-50">Kuis & Evaluasi</button>
+      <button onclick="navigateTo('guru'); toggleMobileMenu()" data-nav="guru" class="nav-btn-mob w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emeraldbrand-50">Pojok Perangkat Guru</button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-12">
+
+    <!-- ==================== 1. HALAMAN BERANDA (HOME) ==================== -->
+    <section id="beranda" class="page-section space-y-8">
+      <!-- Hero Banner (With generous mobile padding per LK-5 revision #3) -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emeraldbrand-800 via-emeraldbrand-700 to-emeraldbrand-900 text-white p-6 sm:p-10 lg:p-12 shadow-xl">
+        <!-- Decorative Islamic Geometry Pattern -->
+        <div class="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-goldbrand-500/15 blur-2xl pointer-events-none"></div>
+        <div class="absolute -left-12 -bottom-12 w-64 h-64 rounded-full bg-teal-400/15 blur-2xl pointer-events-none"></div>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-5 pt-2 sm:pt-0">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/20 text-xs sm:text-sm font-semibold text-goldbrand-400">
+              <i class="fa-solid fa-mosque"></i>
+              <span>Kurikulum Merdeka • Fase E & Fase F SMK</span>
+            </div>
+            <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight">
+              Portal Belajar PAI & Tajwid Interaktif <span class="text-goldbrand-400">SMKN 2 Luwu Timur</span>
+            </h1>
+            <p class="text-sm sm:text-base text-emerald-50/90 leading-relaxed max-w-2xl">
+              Selamat datang di <strong>RUANG NGAJI.ID</strong> — pusat bahan ajar digital Pendidikan Agama Islam dan Budi Pekerti yang terstruktur sesuai 5 Elemen Kurikulum Merdeka, dilengkapi pemutar murottal, panduan tajwid berwarna, video pembelajaran, dan kuis otomatis.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button onclick="navigateTo('katalog')" class="px-6 py-3.5 rounded-2xl bg-goldbrand-500 hover:bg-goldbrand-600 text-slate-950 font-bold text-sm sm:text-base shadow-lg hover:shadow-xl transition flex items-center gap-2">
+                <span>Mulai Belajar Sekarang</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+              <button onclick="navigateTo('tajwid')" class="px-5 py-3.5 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold text-sm sm:text-base transition flex items-center gap-2">
+                <i class="fa-solid fa-headphones"></i>
+                <span>Latihan Tajwid & Murottal</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Daily Hadith & Verse Card -->
+          <div class="lg:col-span-5">
+            <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 space-y-4 shadow-inner">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-goldbrand-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-star-and-crescent"></i> Mutiara Ayat & Hadis Hari Ini
+                </span>
+                <span class="text-xs bg-emeraldbrand-900/70 px-2.5 py-1 rounded-lg text-emerald-100">Fastabiqul Khairat</span>
+              </div>
+              <p class="font-arab text-2xl sm:text-3xl text-right text-white leading-loose">
+                فَاسْتَبِقُوا الْخَيْرٰتِۗ اَيْنَ مَا تَكُوْنُوْا يَأْتِ بِكُمُ اللّٰهُ جَمِيْعًا ۗ
+              </p>
+              <p class="text-xs sm:text-sm text-emerald-50 italic leading-relaxed">
+                "Maka berlomba-lombalah kamu dalam berbuat kebaikan. Di mana saja kamu berada, pasti Allah akan mengumpulkan kamu semuanya." <span class="font-semibold not-italic text-goldbrand-400">(QS. Al-Baqarah/2: 148)</span>
+              </p>
+              <div class="pt-3 border-t border-white/15 flex items-center justify-between text-xs text-emerald-100">
+                <span>Guru Pengampu: <strong>Lilingilasari Nopianti, S.Pd.I</strong></span>
+                <span class="px-2 py-0.5 rounded bg-goldbrand-500/20 text-goldbrand-300 font-semibold">v1.0 Final</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Quick-Access Feature Cards -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg sm:text-xl font-bold text-slate-800">Menu Utama Pembelajaran</h2>
+          <span class="text-xs sm:text-sm text-slate-500">Pilih fitur belajar yang ingin diakses</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <!-- Card 1 -->
+          <div onclick="navigateTo('katalog')" class="cursor-pointer group bg-white rounded-3xl p-6 border border-slate-200 hover:border-emeraldbrand-600 shadow-sm hover:shadow-lg transition">
+            <div class="w-12 h-12 rounded-2xl bg-emeraldbrand-50 text-emeraldbrand-700 group-hover:bg-emeraldbrand-700 group-hover:text-white flex items-center justify-center text-xl mb-4 transition">
+              <i class="fa-solid fa-book-open-reader"></i>
+            </div>
+            <h3 class="font-bold text-base sm:text-lg text-slate-800 group-hover:text-emeraldbrand-700 transition">1. Katalog E-Modul</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">Ringkasan materi & modul digital terstruktur berdasarkan Fase E/F dan 5 Elemen PAI.</p>
+          </div>
+
+          <!-- Card 2 -->
+          <div onclick="navigateTo('tajwid')" class="cursor-pointer group bg-white rounded-3xl p-6 border border-slate-200 hover:border-emeraldbrand-600 shadow-sm hover:shadow-lg transition">
+            <div class="w-12 h-12 rounded-2xl bg-amber-50 text-goldbrand-600 group-hover:bg-goldbrand-500 group-hover:text-slate-950 flex items-center justify-center text-xl mb-4 transition">
+              <i class="fa-solid fa-volume-high"></i>
+            </div>
+            <h3 class="font-bold text-base sm:text-lg text-slate-800 group-hover:text-emeraldbrand-700 transition">2. Pojok Tajwid & Murottal</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">Latihan membaca ayat Al-Qur'an dengan pemutar audio murottal dan kode warna tajwid.</p>
+          </div>
+
+          <!-- Card 3 -->
+          <div onclick="navigateTo('video')" class="cursor-pointer group bg-white rounded-3xl p-6 border border-slate-200 hover:border-emeraldbrand-600 shadow-sm hover:shadow-lg transition">
+            <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-700 group-hover:bg-teal-700 group-hover:text-white flex items-center justify-center text-xl mb-4 transition">
+              <i class="fa-solid fa-circle-play"></i>
+            </div>
+            <h3 class="font-bold text-base sm:text-lg text-slate-800 group-hover:text-emeraldbrand-700 transition">3. Galeri Video</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">Kurasi video animasi tata cara ibadah, etos kerja Islami, dan sejarah peradaban Islam.</p>
+          </div>
+
+          <!-- Card 4 -->
+          <div onclick="navigateTo('evaluasi')" class="cursor-pointer group bg-white rounded-3xl p-6 border border-slate-200 hover:border-emeraldbrand-600 shadow-sm hover:shadow-lg transition">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 group-hover:bg-emerald-700 group-hover:text-white flex items-center justify-center text-xl mb-4 transition">
+              <i class="fa-solid fa-clipboard-check"></i>
+            </div>
+            <h3 class="font-bold text-base sm:text-lg text-slate-800 group-hover:text-emeraldbrand-700 transition">4. Kuis & Evaluasi</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">Latihan soal HOTS layar penuh dengan skor otomatis, LKPD digital, dan form refleksi.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Elemen PAI Kurikulum Merdeka Overview -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-800">Pemetaan 5 Elemen PAI Kurikulum Merdeka</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Klik salah satu elemen untuk langsung menyaring bahan ajar pada Katalog E-Modul.</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl bg-emeraldbrand-50 text-emeraldbrand-700">
+            <i class="fa-solid fa-layer-group"></i> Fase E (Kelas X) & Fase F (Kelas XI–XII)
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <button onclick="openKatalogWithElement('Al-Qur\'an Hadis')" class="p-4 rounded-2xl border border-slate-200 hover:border-emeraldbrand-600 hover:bg-emeraldbrand-50/60 text-left transition">
+            <span class="text-xs font-bold text-emeraldbrand-700 block mb-1">Elemen 1</span>
+            <h4 class="font-bold text-sm text-slate-800">Al-Qur'an & Hadis</h4>
+            <p class="text-xs text-slate-500 mt-1">Kompetisi dalam kebaikan, etos kerja & berpikir kritis.</p>
+          </button>
+          <button onclick="openKatalogWithElement('Akidah')" class="p-4 rounded-2xl border border-slate-200 hover:border-emeraldbrand-600 hover:bg-emeraldbrand-50/60 text-left transition">
+            <span class="text-xs font-bold text-emeraldbrand-700 block mb-1">Elemen 2</span>
+            <h4 class="font-bold text-sm text-slate-800">Akidah</h4>
+            <p class="text-xs text-slate-500 mt-1">Syu'abul Iman (Cabang-cabang Iman) & hakikat mencintai Allah.</p>
+          </button>
+          <button onclick="openKatalogWithElement('Akhlak')" class="p-4 rounded-2xl border border-slate-200 hover:border-emeraldbrand-600 hover:bg-emeraldbrand-50/60 text-left transition">
+            <span class="text-xs font-bold text-emeraldbrand-700 block mb-1">Elemen 3</span>
+            <h4 class="font-bold text-sm text-slate-800">Akhlak</h4>
+            <p class="text-xs text-slate-500 mt-1">Menghindari pergaulan bebas, zina, dan akhlak pergaulan remaja.</p>
+          </button>
+          <button onclick="openKatalogWithElement('Fikih')" class="p-4 rounded-2xl border border-slate-200 hover:border-emeraldbrand-600 hover:bg-emeraldbrand-50/60 text-left transition">
+            <span class="text-xs font-bold text-emeraldbrand-700 block mb-1">Elemen 4</span>
+            <h4 class="font-bold text-sm text-slate-800">Fikih</h4>
+            <p class="text-xs text-slate-500 mt-1">Pengurusan jenazah, prinsip ekonomi syariah & muamalah.</p>
+          </button>
+          <button onclick="openKatalogWithElement('SPI')" class="p-4 rounded-2xl border border-slate-200 hover:border-emeraldbrand-600 hover:bg-emeraldbrand-50/60 text-left transition">
+            <span class="text-xs font-bold text-emeraldbrand-700 block mb-1">Elemen 5</span>
+            <h4 class="font-bold text-sm text-slate-800">Sejarah Peradaban Islam</h4>
+            <p class="text-xs text-slate-500 mt-1">Masuknya Islam di Nusantara & peran ulama penyebar Islam.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. KATALOG BAHAN AJAR & E-MODUL ==================== -->
+    <section id="katalog" class="page-section space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emeraldbrand-700">Repositori Materi Kurikulum Merdeka</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Katalog Bahan Ajar & E-Modul PAI</h2>
+            <p class="text-sm text-slate-500 mt-1">Saring modul pembelajaran berdasarkan Fase dan 5 Elemen PAI, baca ringkasan materi, atau unduh bahan ajar.</p>
+          </div>
+          <!-- Quick Jump Shortcut Bar (LK-5 revision #4) -->
+          <div class="flex flex-wrap gap-2">
+            <button onclick="navigateTo('tajwid')" class="px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-goldbrand-600 font-semibold text-xs sm:text-sm transition">
+              <i class="fa-solid fa-headphones mr-1"></i> Ke Pojok Tajwid
+            </button>
+            <button onclick="navigateTo('evaluasi')" class="px-4 py-2.5 rounded-xl bg-emeraldbrand-50 hover:bg-emeraldbrand-100 text-emeraldbrand-700 font-semibold text-xs sm:text-sm transition">
+              <i class="fa-solid fa-pen-to-square mr-1"></i> Ke Kuis Evaluasi
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold text-slate-500 uppercase mr-1">Filter Fase:</span>
+            <button onclick="setFaseFilter('Semua')" data-fase="Semua" class="fase-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emeraldbrand-700 text-white transition">Semua Fase</button>
+            <button onclick="setFaseFilter('Fase E')" data-fase="Fase E" class="fase-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-emeraldbrand-50 transition">Fase E (Kelas X)</button>
+            <button onclick="setFaseFilter('Fase F')" data-fase="Fase F" class="fase-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-emeraldbrand-50 transition">Fase F (Kelas XI–XII)</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold text-slate-500 uppercase mr-1">Filter Elemen:</span>
+            <button onclick="setElemenFilter('Semua')" data-elemen="Semua" class="elemen-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-goldbrand-500 text-slate-950 transition">Semua Elemen</button>
+            <button onclick="setElemenFilter('Al-Qur\'an Hadis')" data-elemen="Al-Qur'an Hadis" class="elemen-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-amber-50 transition">Al-Qur'an Hadis</button>
+            <button onclick="setElemenFilter('Akidah')" data-elemen="Akidah" class="elemen-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-amber-50 transition">Akidah</button>
+            <button onclick="setElemenFilter('Akhlak')" data-elemen="Akhlak" class="elemen-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-amber-50 transition">Akhlak</button>
+            <button onclick="setElemenFilter('Fikih')" data-elemen="Fikih" class="elemen-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-amber-50 transition">Fikih</button>
+            <button onclick="setElemenFilter('SPI')" data-elemen="SPI" class="elemen-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-amber-50 transition">SPI</button>
+          </div>
+        </div>
+
+        <!-- E-Modul Grid -->
+        <div id="emodulGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-2">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. POJOK MUROTTAL & TAJWID INTERAKTIF ==================== -->
+    <section id="tajwid" class="page-section space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-goldbrand-600">Latihan Membaca Al-Qur'an Tartil</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Pojok Murottal & Tajwid Interaktif</h2>
+            <p class="text-sm text-slate-500 mt-1">Simak pelafalan ayat suci Al-Qur'an dan pelajari hukum bacaan tajwid berwarna sesuai materi Fase E.</p>
+          </div>
+
+          <!-- Toggle Warna Tajwid -->
+          <div class="flex items-center gap-3 bg-slate-50 px-4 py-2.5 rounded-2xl border border-slate-200">
+            <span class="text-xs sm:text-sm font-semibold text-slate-700">Kode Warna Tajwid:</span>
+            <button id="toggleTajwidBtn" onclick="toggleTajwidHighlight()" class="px-3.5 py-1.5 rounded-xl bg-emeraldbrand-700 text-white text-xs font-bold transition">
+              Aktif (ON)
+            </button>
+          </div>
+        </div>
+
+        <!-- Surah Tabs -->
+        <div class="flex flex-wrap gap-3">
+          <button id="surahTab1" onclick="selectSurah(0)" class="px-5 py-3 rounded-2xl bg-emeraldbrand-700 text-white font-bold text-sm shadow-sm transition">
+            1. QS. Al-Ma'idah / 5 : 48 (Kompetisi dalam Kebaikan)
+          </button>
+          <button id="surahTab2" onclick="selectSurah(1)" class="px-5 py-3 rounded-2xl bg-slate-100 text-slate-700 hover:bg-emeraldbrand-50 font-bold text-sm transition">
+            2. QS. At-Taubah / 9 : 105 (Etos Kerja Islami)
+          </button>
+        </div>
+
+        <!-- Tajwid Legend Badges -->
+        <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+          <span class="text-slate-500 mr-1">Keterangan Warna:</span>
+          <span class="px-2.5 py-1 rounded-lg bg-red-100 text-red-700">Mad (Panjang)</span>
+          <span class="px-2.5 py-1 rounded-lg bg-green-100 text-green-700">Idgham (Lebur/Dengung)</span>
+          <span class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-700">Ikhfa (Samar)</span>
+          <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-700">Izhar (Jelas)</span>
+          <span class="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-700">Qalqalah (Pantul)</span>
+        </div>
+
+        <!-- Interactive Audio Murottal Player Bar -->
+        <div id="audioPlayerBox" class="bg-gradient-to-r from-emeraldbrand-800 to-emeraldbrand-900 text-white rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-md">
+          <div class="flex items-center gap-4 w-full sm:w-auto">
+            <button id="playMurottalBtn" onclick="toggleMurottalPlayback()" class="w-12 h-12 rounded-full bg-goldbrand-500 hover:bg-goldbrand-400 text-slate-950 flex items-center justify-center text-lg shadow-lg shrink-0 transition">
+              <i id="playIcon" class="fa-solid fa-play ml-0.5"></i>
+            </button>
+            <div>
+              <p id="audioTitle" class="font-bold text-sm sm:text-base">Murottal QS. Al-Ma'idah/5: 48</p>
+              <p id="audioSubtitle" class="text-xs text-emerald-200">Klik tombol Putar untuk menyimak pelafalan ayat secara tartil</p>
+            </div>
+          </div>
+
+          <!-- Animated Soundwave & Repeat Button -->
+          <div class="flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-end">
+            <div class="flex items-center gap-1 h-8 px-3 bg-white/10 rounded-xl">
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+            </div>
+            <button id="repeatBtn" onclick="toggleRepeatMode()" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-semibold flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-repeat"></i>
+              <span id="repeatLabel">Ulangi: Mati</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Arabic Verse Display Box -->
+        <div id="verseDisplayContainer" class="tajwid-active bg-emeraldbrand-50/60 border border-emeraldbrand-200 rounded-3xl p-6 sm:p-8 space-y-6">
+          <p id="arabicVerseText" class="font-arab text-2xl sm:text-4xl text-right text-slate-900 leading-[2.5]"></p>
+          <div class="border-t border-emeraldbrand-200/80 pt-4 space-y-2">
+            <p class="text-xs font-bold uppercase tracking-wider text-emeraldbrand-700">Terjemahan Resmi Kemenag RI:</p>
+            <p id="verseTranslation" class="text-sm sm:text-base text-slate-700 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- Tajwid Rule Breakdown Cards -->
+        <div class="space-y-3">
+          <h3 class="font-bold text-base sm:text-lg text-slate-800">Rincian Hukum Bacaan Tajwid pada Ayat Ini:</h3>
+          <div id="tajwidCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. GALERI VIDEO PEMBELAJARAN ==================== -->
+    <section id="video" class="page-section space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+        <div class="border-b border-slate-100 pb-5">
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Media Audio-Visual Kontekstual SMK</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Galeri Video Pembelajaran PAI</h2>
+          <p class="text-sm text-slate-500 mt-1">Tonton video animasi dan kajian kontekstual sebelum diskusi kelompok maupun pengerjaan LKPD digital.</p>
+        </div>
+
+        <div id="videoGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. EVALUASI, KUIS INTERAKTIF & PENUTUP ==================== -->
+    <section id="evaluasi" class="page-section space-y-6">
+      <div id="quizWrapper" class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+        <!-- Header & Prominent Gold Fullscreen Button (LK-5 Revision #1) -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emeraldbrand-700">Asesmen Formatif & Sumatif Otomatis</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Evaluasi & Kuis Interaktif PAI</h2>
+            <p class="text-sm text-slate-500 mt-1">Uji pemahamanmu pada materi Kompetisi dalam Kebaikan, Etos Kerja, dan Hukum Tajwid (10 Soal Pilihan Ganda).</p>
+          </div>
+          <button id="fullscreenQuizBtn" onclick="toggleQuizFullscreen()" class="px-5 py-3.5 rounded-2xl bg-goldbrand-500 hover:bg-goldbrand-600 text-slate-950 font-extrabold text-sm shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 shrink-0">
+            <i id="fullscreenIcon" class="fa-solid fa-expand"></i>
+            <span id="fullscreenBtnText">Buka Kuis Mode Layar Penuh</span>
+          </button>
+        </div>
+
+        <!-- Quiz Body -->
+        <div id="quizContainer" class="space-y-6">
+          <!-- Progress Bar -->
+          <div class="space-y-2">
+            <div class="flex justify-between text-xs font-bold text-slate-600">
+              <span id="quizProgressLabel">Soal 1 dari 10</span>
+              <span id="quizScoreLive" class="text-emeraldbrand-700">KKTP: 80</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div id="quizProgressBar" class="h-full bg-emeraldbrand-700 rounded-full transition-all duration-300" style="width: 10%"></div>
+            </div>
+          </div>
+
+          <!-- Active Question Card -->
+          <div id="quizQuestionCard" class="bg-slate-50 border border-slate-200 rounded-2xl p-5 sm:p-7 space-y-5">
+            <span id="questionTag" class="inline-block px-3 py-1 rounded-lg bg-emeraldbrand-100 text-emeraldbrand-800 text-xs font-bold">Elemen Al-Qur'an & Hadis</span>
+            <h3 id="questionText" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed"></h3>
+            <div id="optionsContainer" class="space-y-3">
+              <!-- Options buttons -->
+            </div>
+            <div id="feedbackBanner" class="hidden p-4 rounded-xl text-sm leading-relaxed"></div>
+            <div class="flex items-center justify-between pt-2">
+              <button id="prevQBtn" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-100 disabled:opacity-40">
+                <i class="fa-solid fa-chevron-left mr-1"></i> Sebelumnya
+              </button>
+              <button id="nextQBtn" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl bg-emeraldbrand-700 hover:bg-emeraldbrand-800 text-white text-sm font-bold transition">
+                Selanjutnya <i class="fa-solid fa-chevron-right ml-1"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Final Quiz Result Panel (Hidden until finished) -->
+          <div id="quizResultCard" class="hidden bg-gradient-to-br from-emeraldbrand-800 to-emeraldbrand-900 text-white rounded-3xl p-6 sm:p-8 text-center space-y-4">
+            <div class="w-16 h-16 rounded-2xl bg-goldbrand-500 text-slate-950 flex items-center justify-center text-3xl mx-auto shadow-lg">
+              <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h3 class="text-2xl font-extrabold">Hasil Evaluasi Kuis PAI</h3>
+            <div class="text-5xl font-black text-goldbrand-400" id="finalScoreText">100</div>
+            <p id="finalGradeMessage" class="text-sm sm:text-base text-emerald-100 max-w-xl mx-auto"></p>
+            <div class="pt-3 flex flex-wrap justify-center gap-3">
+              <button onclick="resetQuiz()" class="px-6 py-3 rounded-2xl bg-goldbrand-500 hover:bg-goldbrand-600 text-slate-950 font-bold text-sm transition">
+                <i class="fa-solid fa-rotate-right mr-1"></i> Ulangi Kuis
+              </button>
+              <button onclick="exitFullscreenIfActive()" class="px-6 py-3 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-semibold text-sm transition">
+                Lanjut ke LKPD & Refleksi
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LKPD Digital & Student Reflection Form -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- LKPD Digital Cards -->
+        <div class="lg:col-span-5 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <h3 class="font-bold text-lg text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-file-lines text-emeraldbrand-700"></i>
+            <span>Lembar Kerja Peserta Didik (LKPD)</span>
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-500">Unduh panduan aktivitas LKPD sesuai tahap pertemuan pembelajaran:</p>
+
+          <div class="space-y-3">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+              <div>
+                <h4 class="font-bold text-sm text-slate-800">LKPD 1: Eksplorasi Hukum Tajwid</h4>
+                <p class="text-xs text-slate-500">Identifikasi 5 hukum tajwid QS. Al-Ma'idah: 48 & At-Taubah: 105</p>
+              </div>
+              <button onclick="downloadLKPD(1)" class="px-3.5 py-2 rounded-xl bg-emeraldbrand-700 hover:bg-emeraldbrand-800 text-white text-xs font-bold shrink-0">
+                <i class="fa-solid fa-download mr-1"></i> Unduh
+              </button>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+              <div>
+                <h4 class="font-bold text-sm text-slate-800">LKPD 2: Analisis Etos Kerja SMK</h4>
+                <p class="text-xs text-slate-500">Studi kasus budaya kerja 5R/Kaizen & fastabiqul khairat</p>
+              </div>
+              <button onclick="downloadLKPD(2)" class="px-3.5 py-2 rounded-xl bg-emeraldbrand-700 hover:bg-emeraldbrand-800 text-white text-xs font-bold shrink-0">
+                <i class="fa-solid fa-download mr-1"></i> Unduh
+              </button>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+              <div>
+                <h4 class="font-bold text-sm text-slate-800">LKPD 3: Proyek Poster & Jurnal Ibadah</h4>
+                <p class="text-xs text-slate-500">Rancangan kampanye kebaikan remaja SMKN 2 Luwu Timur</p>
+              </div>
+              <button onclick="downloadLKPD(3)" class="px-3.5 py-2 rounded-xl bg-emeraldbrand-700 hover:bg-emeraldbrand-800 text-white text-xs font-bold shrink-0">
+                <i class="fa-solid fa-download mr-1"></i> Unduh
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Student Reflection Form -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <h3 class="font-bold text-lg text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-comment-dots text-goldbrand-600"></i>
+            <span>Refleksi Akhir Pembelajaran Siswa</span>
+          </h3>
+          <form id="reflectionForm" onsubmit="submitReflection(event)" class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap Murid</label>
+                <input type="text" id="refName" required placeholder="Contoh: Ahmad Fauzan" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emeraldbrand-700" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Kelas / Jurusan</label>
+                <input type="text" id="refClass" required placeholder="Contoh: X TKJ 1" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emeraldbrand-700" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Komitmen Penerapan Fastabiqul Khairat & Etos Kerja</label>
+              <textarea id="refNote" rows="2" required placeholder="Tuliskan satu kebiasaan baik dan disiplin kerja yang akan kamu praktikkan mulai hari ini..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emeraldbrand-700"></textarea>
+            </div>
+            <button type="submit" class="px-5 py-3 rounded-xl bg-emeraldbrand-700 hover:bg-emeraldbrand-800 text-white font-bold text-sm transition">
+              <i class="fa-solid fa-paper-plane mr-1"></i> Kirim Refleksi Pembelajaran
+            </button>
+          </form>
+
+          <!-- Submitted Reflections Feed -->
+          <div id="reflectionList" class="space-y-2 pt-2 border-t border-slate-100">
+            <div class="p-3 rounded-xl bg-emeraldbrand-50/70 border border-emeraldbrand-100 text-xs">
+              <span class="font-bold text-emeraldbrand-800">Nurul Aisyah (X MPLB)</span>: <span class="text-slate-700">"Fitur audio murottal per ayat dan warna tajwid membantu saya membedakan bacaan Idgham dan Ikhfa dengan lebih mudah."</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. POJOK PERANGKAT GURU ==================== -->
+    <section id="guru" class="page-section space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emeraldbrand-700">Administrasi Kurikulum Merdeka PAI</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Pojok Perangkat Guru & Kolaborasi MGMP</h2>
+            <p class="text-sm text-slate-500 mt-1">Repositori perangkat pembelajaran PAI SMK dan informasi pengembangan karya digital.</p>
+          </div>
+          <button onclick="copyPortalLink()" class="px-4 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold flex items-center gap-2 shrink-0">
+            <i class="fa-solid fa-link text-goldbrand-400"></i>
+            <span>Salin Tautan Portal RUANG NGAJI.ID</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50 space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-emeraldbrand-100 text-emeraldbrand-800 flex items-center justify-center font-bold">CP</div>
+            <h3 class="font-bold text-sm text-slate-900">CP & ATP PAI Fase E–F</h3>
+            <p class="text-xs text-slate-500">Pemetaan Capaian Pembelajaran dan Alur Tujuan Pembelajaran 5 Elemen PAI SMK.</p>
+            <button onclick="downloadTeacherDoc('CP_ATP_PAI_SMK')" class="w-full py-2.5 rounded-xl bg-white border border-slate-300 hover:border-emeraldbrand-700 text-emeraldbrand-800 font-bold text-xs transition">
+              <i class="fa-solid fa-file-arrow-down mr-1"></i> Unduh Ringkasan ATP
+            </button>
+          </div>
+
+          <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50 space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-100 text-goldbrand-600 flex items-center justify-center font-bold">MA</div>
+            <h3 class="font-bold text-sm text-slate-900">Modul Ajar Fase E (3 × 3 JP)</h3>
+            <p class="text-xs text-slate-500">Modul ajar lengkap materi QS. Al-Ma'idah/5: 48 & QS. At-Taubah/9: 105 berbasis RUANG NGAJI.ID.</p>
+            <button onclick="downloadTeacherDoc('Modul_Ajar_PAI_Fase_E')" class="w-full py-2.5 rounded-xl bg-white border border-slate-300 hover:border-emeraldbrand-700 text-emeraldbrand-800 font-bold text-xs transition">
+              <i class="fa-solid fa-file-arrow-down mr-1"></i> Unduh Kerangka Modul
+            </button>
+          </div>
+
+          <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50 space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-800 flex items-center justify-center font-bold">PP</div>
+            <h3 class="font-bold text-sm text-slate-900">Prota & Promes PAI</h3>
+            <p class="text-xs text-slate-500">Program Tahunan dan Program Semester Kurikulum Merdeka Tahun Pelajaran 2026/2027.</p>
+            <button onclick="downloadTeacherDoc('Prota_Promes_PAI_2026')" class="w-full py-2.5 rounded-xl bg-white border border-slate-300 hover:border-emeraldbrand-700 text-emeraldbrand-800 font-bold text-xs transition">
+              <i class="fa-solid fa-file-arrow-down mr-1"></i> Unduh Jadwal Prota/Promes
+            </button>
+          </div>
+
+          <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50 space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-800 flex items-center justify-center font-bold">RB</div>
+            <h3 class="font-bold text-sm text-slate-900">Rubrik Penilaian BTQ</h3>
+            <p class="text-xs text-slate-500">Instrumen penilaian kefasihan makhraj, ketepatan hukum tajwid, dan kelancaran hafalan.</p>
+            <button onclick="downloadTeacherDoc('Rubrik_Penilaian_BTQ')" class="w-full py-2.5 rounded-xl bg-white border border-slate-300 hover:border-emeraldbrand-700 text-emeraldbrand-800 font-bold text-xs transition">
+              <i class="fa-solid fa-file-arrow-down mr-1"></i> Unduh Rubrik BTQ
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER & ASSET CREDITS (LK-5 Section 6 & LK-6 Tindak Lanjut) -->
+  <footer class="bg-slate-900 text-slate-300 mt-16 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="space-y-3">
+        <h3 class="text-white font-extrabold text-lg">RUANG <span class="text-goldbrand-400">NGAJI.ID</span></h3>
+        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          Karya Digital Guru Program 10.000 Karya Digital Guru Dinas Pendidikan Provinsi Sulawesi Selatan Tahun 2026. Dikembangkan untuk pembelajaran PAI & Budi Pekerti di SMKN 2 Luwu Timur.
+        </p>
+        <p class="text-xs text-emerald-400 font-semibold">
+          Pengembang: Lilingilasari Nopianti, S.Pd.I (NIP. 19811129 202321 2 018)
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <h4 class="text-white font-bold text-sm uppercase tracking-wider">Rujukan & Hak Cipta Aset</h4>
+        <ul class="text-xs text-slate-400 space-y-1.5 leading-relaxed">
+          <li>• Buku Pendidikan Agama Islam & Budi Pekerti Kelas X–XII Kemendikbudristek RI.</li>
+          <li>• Teks Ayat Suci Al-Qur'an & Terjemahan: Lajnah Pentashihan Mushaf Al-Qur'an Kemenag RI (Quran.kemenag.go.id).</li>
+          <li>• Tipografi: Plus Jakarta Sans (Google Fonts) & Amiri Arabic Font (SIL Open Font License).</li>
+        </ul>
+      </div>
+
+      <div class="space-y-3">
+        <h4 class="text-white font-bold text-sm uppercase tracking-wider">Akses Cepat & Bantuan</h4>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="navigateTo('beranda')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs">Beranda</button>
+          <button onclick="navigateTo('katalog')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs">E-Modul</button>
+          <button onclick="navigateTo('tajwid')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs">Tajwid</button>
+          <button onclick="navigateTo('evaluasi')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs">Kuis</button>
+        </div>
+        <p class="text-xs text-slate-400">
+          Kontak Bantuan: Ruang Guru PAI SMKN 2 Luwu Timur, Kabupaten Luwu Timur, Sulawesi Selatan.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING 'KEMBALI KE ATAS' BUTTON (LK-5 Revision #4) -->
+  <button id="backToTopBtn" onclick="scrollToTop()" class="fixed bottom-5 right-5 z-40 w-12 h-12 rounded-2xl bg-emeraldbrand-700 hover:bg-emeraldbrand-800 text-white shadow-lg flex items-center justify-center transition transform hover:scale-105" title="Kembali ke Atas" aria-label="Kembali ke Atas">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- MODAL READER FOR E-MODUL -->
+  <div id="modulModal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-5">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
+        <div>
+          <span id="modalBadge" class="inline-block px-3 py-1 rounded-lg bg-emeraldbrand-100 text-emeraldbrand-800 text-xs font-bold mb-2"></span>
+          <h3 id="modalTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900"></h3>
+        </div>
+        <button onclick="closeModulModal()" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <div id="modalBody" class="space-y-4 text-sm text-slate-700 leading-relaxed"></div>
+      <div class="pt-4 border-t border-slate-100 flex flex-wrap justify-end gap-3">
+        <button id="modalDownloadBtn" class="px-5 py-2.5 rounded-xl bg-goldbrand-500 hover:bg-goldbrand-600 text-slate-950 font-bold text-sm">
+          <i class="fa-solid fa-download mr-1"></i> Unduh Ringkasan Modul
+        </button>
+        <button onclick="closeModulModal()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL THEATER FOR VIDEO PEMBELAJARAN -->
+  <div id="videoModal" class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-5">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="vidModalTag" class="text-xs font-bold text-teal-700 uppercase"></span>
+          <h3 id="vidModalTitle" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5"></h3>
+        </div>
+        <button onclick="closeVideoModal()" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <!-- Interactive Visual Presentation Frame -->
+      <div id="vidPlayerArea" class="rounded-2xl bg-gradient-to-br from-slate-900 via-emeraldbrand-900 to-slate-900 text-white p-6 sm:p-8 border border-emeraldbrand-700 space-y-4">
+        <div class="flex items-center justify-between text-xs text-goldbrand-400 font-bold">
+          <span><i class="fa-solid fa-film mr-1"></i> MEDIA PRESENTASI AUDIO-VISUAL PAI</span>
+          <span id="vidDurationBadge">Durasi: 05:30</span>
+        </div>
+        <h4 id="vidSlideHeading" class="text-xl sm:text-2xl font-extrabold text-white"></h4>
+        <p id="vidSlideNarration" class="text-sm text-emerald-100 leading-relaxed"></p>
+        <div id="vidKeyPoints" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2"></div>
+      </div>
+      <div class="flex justify-end">
+        <button onclick="closeVideoModal()" class="px-5 py-2.5 rounded-xl bg-emeraldbrand-700 text-white font-bold text-sm">Selesai Menyimak</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // --- 1. DATA REPOSITORI E-MODUL (5 ELEMEN PAI) ---
+    const emodulData = [
+      {
+        id: 1,
+        fase: "Fase E",
+        elemen: "Al-Qur'an Hadis",
+        judul: "Kompetisi dalam Kebaikan & Etos Kerja Islami",
+        ayat: "QS. Al-Ma'idah/5: 48 & QS. At-Taubah/9: 105",
+        deskripsi: "Mengkaji perintah berlomba-lomba dalam kebaikan (fastabiqul khairat) dan etos kerja profesional bagi pelajar SMK.",
+        cp: "Peserta didik mampu membaca, menghafal, menganalisis ayat Al-Qur'an tentang perintah berkompetisi dalam kebaikan dan etos kerja.",
+        ringkasan: [
+          "Fastabiqul khairat berarti bersegera dan berlomba dalam melakukan amal saleh tanpa menunda-nunda kebaikan.",
+          "QS. Al-Ma'idah/5: 48 menegaskan bahwa Al-Qur'an diturunkan sebagai pembenar dan batu ujian (muhaimin) terhadap kitab-kitab sebelumnya.",
+          "QS. At-Taubah/9: 105 memerintahkan umat Islam untuk bekerja keras secara jujur dan profesional karena setiap amal pekerjaan dilihat oleh Allah Swt., Rasul-Nya, dan orang-orang beriman.",
+          "Penerapan bagi siswa SMKN 2 Luwu Timur: disiplin waktu praktik bengkel/lab, jujur dalam ujian, dan mengutamakan kualitas kerja."
+        ]
+      },
+      {
+        id: 2,
+        fase: "Fase E",
+        elemen: "Akidah",
+        judul: "Memahami Hakikat & Cabang-Cabang Iman (Syu'abul Iman)",
+        ayat: "HR. Bukhari & Muslim tentang 77 Cabang Iman",
+        deskripsi: "Mengintegrasikan keimanan dalam niat hati, ucapan lisan, dan perbuatan nyata sehari-hari.",
+        cp: "Peserta didik mampu menganalisis makna syu'abul iman (cabang-cabang iman) dalam kehidupan sehari-hari.",
+        ringkasan: [
+          "Iman memiliki tiga dimensi utama: pembenaran dalam hati (tashdiq bil qalbi), ikrar dengan lisan (iqrar bil lisan), dan pengamalan dengan anggota badan (amal bil arkan).",
+          "Cabang iman tertinggi adalah kalimat tauhid Laa ilaaha illallah, dan cabang terendahnya adalah menyingkirkan gangguan dari jalan.",
+          "Rasa malu (al-haya') merupakan bagian penting dari iman yang menjaga pelajar dari perbuatan tercela."
+        ]
+      },
+      {
+        id: 3,
+        fase: "Fase E",
+        elemen: "Akhlak",
+        judul: "Menghindari Pergaulan Bebas dan Perbuatan Zina",
+        ayat: "QS. Al-Isra'/17: 32 & QS. An-Nur/24: 2",
+        deskripsi: "Benteng moral remaja SMK dalam menjaga kehormatan diri (muru'ah) di era media sosial.",
+        cp: "Peserta didik mampu menganalisis larangan pergaulan bebas dan perbuatan zina serta membiasakan akhlak mahmudah.",
+        ringkasan: [
+          "QS. Al-Isra'/17: 32 melarang mendekati zina (laa taqrabuz zina) karena zina adalah perbuatan keji dan jalan yang buruk.",
+          "Langkah preventif bagi pelajar: menjaga pandangan, memilih teman bergaul yang positif, bijak bermedia sosial, dan menyibukkan diri dengan kegiatan produktif.",
+          "Menjaga kehormatan diri melindungi masa depan pendidikan, kesehatan, dan martabat keluarga."
+        ]
+      },
+      {
+        id: 4,
+        fase: "Fase F",
+        elemen: "Fikih",
+        judul: "Prinsip Muamalah & Ekonomi Syariah di Era Digital",
+        ayat: "QS. Al-Baqarah/2: 275 & Prinsip Akad Syariah",
+        deskripsi: "Memahami transaksi jual beli, kerja sama usaha (syirkah/mudharabah), dan menghindari riba bagi calon wirausaha SMK.",
+        cp: "Peserta didik mampu mengevaluasi ketentuan fikih muamalah dalam kegiatan ekonomi syariah modern.",
+        ringkasan: [
+          "Islam menghalalkan jual beli yang dilandasi kerelaan (antaradhin) dan keadilan, serta mengharamkan riba, gharar (ketidakjelasan), dan penipuan.",
+          "Lulusan SMK yang berwirausaha wajib menerapkan transparansi kualitas barang/jasa dan menepati janji akad.",
+          "Perbankan dan lembaga keuangan syariah hadir sebagai solusi transaksi bebas riba."
+        ]
+      },
+      {
+        id: 5,
+        fase: "Fase E",
+        elemen: "SPI",
+        judul: "Sejarah Masuknya Islam & Peran Ulama di Nusantara",
+        ayat: "Strategi Dakwah Damai Wali Songo & Ulama Bugis-Makassar",
+        deskripsi: "Meneladani kearifan dakwah kultural para ulama Nusantara termasuk ulama penyebar Islam di Sulawesi Selatan.",
+        cp: "Peserta didik mampu menganalisis sejarah masuknya Islam di Indonesia dan meneladani semangat dakwah damai para ulama.",
+        ringkasan: [
+          "Islam masuk ke Nusantara secara damai melalui jalur perdagangan, pernikahan, pendidikan pesantren, dan akulturasi budaya.",
+          "Di Sulawesi Selatan, penyebaran Islam berkembang pesat pada awal abad ke-17 melalui peran Datuk Ribandang, Datuk Patimang, dan Datuk Tiro dengan pendekatan kearifan lokal.",
+          "Nilai keteladanan: dakwah yang santun, menghargai budaya lokal yang tidak bertentangan dengan syariat, serta semangat menuntut ilmu."
+        ]
+      },
+      {
+        id: 6,
+        fase: "Fase F",
+        elemen: "Akhlak",
+        judul: "Hakikat Mencintai Allah Swt., Khauf, Raja', dan Tawakal",
+        ayat: "QS. Ali 'Imran/3: 31 & QS. At-Talaq/65: 3",
+        deskripsi: "Membangun keseimbangan spiritual antara ikhtiar maksimal, harap (raja'), takut akan azab (khauf), dan tawakal.",
+        cp: "Peserta didik mampu menganalisis hakikat mencintai Allah Swt., khauf, raja', dan tawakal dalam membentuk ketenangan jiwa.",
+        ringkasan: [
+          "Bukti cinta kepada Allah Swt. adalah mengikuti sunnah Rasulullah saw. dalam ibadah dan akhlak.",
+          "Khauf (takut kepada murka Allah) mencegah seseorang berbuat maksiat, sedangkan Raja' (berharap rahmat Allah) menumbuhkan optimisme.",
+          "Tawakal adalah berserah diri kepada Allah setelah melakukan usaha (ikhtiar) secara sungguh-sungguh."
+        ]
+      }
+    ];
+
+    let activeFase = 'Semua';
+    let activeElemen = 'Semua';
+
+    function renderEmodulGrid() {
+      const grid = document.getElementById('emodulGrid');
+      const filtered = emodulData.filter(item => {
+        const matchFase = activeFase === 'Semua' || item.fase === activeFase;
+        const matchElemen = activeElemen === 'Semua' || item.elemen === activeElemen;
+        return matchFase && matchElemen;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-500">Tidak ada modul untuk kombinasi filter tersebut. Silakan pilih filter lainnya.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(m => `
+        <div class="bg-slate-50 rounded-3xl p-6 border border-slate-200 hover:border-emeraldbrand-600 flex flex-col justify-between transition shadow-sm hover:shadow-md">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-lg bg-emeraldbrand-100 text-emeraldbrand-800 text-xs font-bold">${m.elemen}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-goldbrand-600 text-xs font-bold">${m.fase}</span>
+            </div>
+            <h3 class="font-bold text-lg text-slate-900 leading-snug">${m.judul}</h3>
+            <p class="text-xs font-semibold text-emeraldbrand-700">${m.ayat}</p>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${m.deskripsi}</p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-slate-200/80 flex items-center gap-2">
+            <button onclick="openModulModal(${m.id})" class="flex-1 py-2.5 px-3 rounded-xl bg-emeraldbrand-700 hover:bg-emeraldbrand-800 text-white text-xs font-bold transition">
+              <i class="fa-solid fa-book-open mr-1"></i> Baca E-Modul
+            </button>
+            <button onclick="downloadModulText(${m.id})" class="py-2.5 px-3.5 rounded-xl bg-white border border-slate-300 hover:border-goldbrand-500 text-slate-700 text-xs font-bold transition" title="Unduh Ringkasan">
+              <i class="fa-solid fa-download"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function setFaseFilter(fase) {
+      activeFase = fase;
+      document.querySelectorAll('.fase-btn').forEach(btn => {
+        if (btn.dataset.fase === fase) {
+          btn.className = 'fase-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emeraldbrand-700 text-white transition';
+        } else {
+          btn.className = 'fase-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-emeraldbrand-50 transition';
+        }
+      });
+      renderEmodulGrid();
+    }
+
+    function setElemenFilter(elemen) {
+      activeElemen = elemen;
+      document.querySelectorAll('.elemen-btn').forEach(btn => {
+        if (btn.dataset.elemen === elemen) {
+          btn.className = 'elemen-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-goldbrand-500 text-slate-950 transition';
+        } else {
+          btn.className = 'elemen-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-amber-50 transition';
+        }
+      });
+      renderEmodulGrid();
+    }
+
+    function openKatalogWithElement(elemen) {
+      setElemenFilter(elemen);
+      navigateTo('katalog');
+    }
+
+    function openModulModal(id) {
+      const m = emodulData.find(x => x.id === id);
+      if (!m) return;
+      document.getElementById('modalBadge').textContent = `${m.fase} • Elemen ${m.elemen}`;
+      document.getElementById('modalTitle').textContent = m.judul;
+      document.getElementById('modalBody').innerHTML = `
+        <div class="p-4 rounded-2xl bg-emeraldbrand-50 border border-emeraldbrand-200">
+          <p class="text-xs font-bold text-emeraldbrand-800 uppercase mb-1">Capaian Pembelajaran (CP):</p>
+          <p class="text-xs sm:text-sm text-slate-700">${m.cp}</p>
+        </div>
+        <div>
+          <p class="font-bold text-slate-900 mb-2">Poin-Poin Ringkasan Materi:</p>
+          <ul class="list-disc pl-5 space-y-2 text-slate-700">
+            ${m.ringkasan.map(r => `<li>${r}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+      document.getElementById('modalDownloadBtn').onclick = () => downloadModulText(m.id);
+      document.getElementById('modulModal').classList.remove('hidden');
+    }
+
+    function closeModulModal() {
+      document.getElementById('modulModal').classList.add('hidden');
+    }
+
+    function downloadModulText(id) {
+      const m = emodulData.find(x => x.id === id);
+      if (!m) return;
+      const content = `RUANG NGAJI.ID - SMKN 2 LUWU TIMUR\nGuru Pengampu: Lilingilasari Nopianti, S.Pd.I\n=================================================\nJudul Modul: ${m.judul}\nJenjang/Fase: ${m.fase} | Elemen: ${m.elemen}\nDalil Naqli: ${m.ayat}\n\nCapaian Pembelajaran:\n${m.cp}\n\nRingkasan Materi:\n${m.ringkasan.map((r, i) => `${i + 1}. ${r}`).join('\n')}\n`;
+      triggerFileDownload(`E-Modul_${m.elemen.replace(/[^a-zA-Z0-9]/g, '_')}.txt`, content);
+      showToast(`Ringkasan "${m.judul}" berhasil diunduh!`);
+    }
+
+    // --- 2. DATA POJOK MUROTTAL & TAJWID INTERAKTIF ---
+    const surahData = [
+      {
+        title: "Murottal QS. Al-Ma'idah / 5 : 48",
+        arabicHTML: `وَاَنْزَلْنَ<span class="tj-mad">آ</span> اِلَيْكَ الْكِتٰبَ بِالْحَقِّ مُصَدِّقًا <span class="tj-idgham">لِّمَا</span> بَيْنَ يَدَيْهِ مِنَ الْكِتٰبِ وَمُهَيْمِنًا عَلَيْهِ فَاحْكُمْ بَيْنَهُمْ بِمَ<span class="tj-mad">آ</span> اَنْزَلَ اللّٰهُ وَلَا تَتَّبِعْ اَهْوَ<span class="tj-mad">آ</span>ءَهُمْ عَمَّا جَ<span class="tj-mad">آ</span>ءَكَ مِنَ الْحَقِّۗ لِكُلٍّ جَعَلْنَا <span class="tj-ikhfa">مِنْكُمْ</span> شِرْعَةً وَّمِنْهَاجًاۗ وَلَوْ شَ<span class="tj-mad">آ</span>ءَ اللّٰهُ لَجَعَلَكُمْ اُمَّةً وَّاحِدَةً وَّلٰكِنْ لِّيَبْلُوَكُمْ فِيْ مَ<span class="tj-mad">آ</span> اٰتٰىكُمْ فَاسْتَبِقُوا الْخَيْرٰتِۗ اِلَى اللّٰهِ مَرْجِعُكُمْ جَمِيْعًا فَيُنَبِّئُكُمْ بِمَا <span class="tj-ikhfa">كُنْتُمْ</span> فِيْهِ تَخْتَلِفُوْنَۙ`,
+        translation: "Dan Kami telah menurunkan Kitab (Al-Qur'an) kepadamu (Muhammad) dengan membawa kebenaran, yang membenarkan kitab-kitab yang diturunkan sebelumnya dan menjaganya, maka putuskanlah perkara mereka menurut apa yang diturunkan Allah dan janganlah engkau mengikuti keinginan mereka dengan meninggalkan kebenaran yang telah datang kepadamu. Untuk setiap umat di antara kamu, Kami berikan aturan dan jalan yang terang. Kalau Allah menghendaki, niscaya kamu dijadikan-Nya satu umat (saja), tetapi Allah hendak menguji kamu terhadap karunia yang telah diberikan-Nya kepadamu, maka berlomba-lombalah berbuat kebajikan. Hanya kepada Allah kamu semua kembali, lalu diberitahukan-Nya kepadamu terhadap apa yang dahulu kamu perselisihkan.",
+        speechText: "Wa anzalnaaa ilaikal kitaaba bil haqqi mushaddiqal limaa baina yadaihi minal kitaabi wa muhaiminan alaihi fahkum bainahum bimaaa anzalallaah, fastabiqul khairaat.",
+        tajwidRules: [
+          { hukum: "Mad Jaiz Munfasil", warna: "bg-red-100 text-red-800", contoh: "وَاَنْزَلْنَآ اِلَيْكَ", penjelasan: "Mad Thabi'i bertemu hamzah pada kata terpisah; dibaca panjang 2, 4, atau 5 harakat." },
+          { hukum: "Idgham Bilaghunnah", warna: "bg-green-100 text-green-800", contoh: "مُصَدِّقًا لِّمَا", penjelasan: "Tanwin fathah bertemu huruf Lam (ل); bunyi tanwin melebur sempurna tanpa dengung." },
+          { hukum: "Ikhfa Haqiqi", warna: "bg-blue-100 text-blue-800", contoh: "مِنْكُمْ / كُنْتُمْ", penjelasan: "Nun sukun bertemu huruf Kaf (ك) atau Ta (ت); dibaca samar disertai dengung 2 harakat." }
+        ]
+      },
+      {
+        title: "Murottal QS. At-Taubah / 9 : 105",
+        arabicHTML: `وَقُلِ اعْمَلُوْا فَسَيَرَى اللّٰهُ عَمَلَكُمْ وَرَسُوْلُهٗ وَالْمُؤْمِنُوْنَۗ وَسَتُرَدُّوْنَ اِلٰى عٰلِمِ الْغَيْبِ وَالشَّهَادَةِ فَيُنَبِّئُكُمْ بِمَا <span class="tj-ikhfa">كُنْتُمْ</span> تَعْمَلُوْنَۚ`,
+        translation: "Dan katakanlah, 'Bekerjalah kamu, maka Allah akan melihat pekerjaanmu, begitu juga Rasul-Nya dan orang-orang mukmin, dan kamu akan dikembalikan kepada (Allah) Yang Mengetahui yang gaib dan yang nyata, lalu diberitakan-Nya kepada kamu apa yang telah kamu kerjakan.'",
+        speechText: "Wa quli'maluu fasayarallaahu amalakum wa rasuuluhuu wal mu'minuun, wa saturadduuna ilaa aalimil ghaibi wasy syahaadati fayunabbi'ukum bimaa kuntum ta'maluun.",
+        tajwidRules: [
+          { hukum: "Mad Thabi'i (Asli)", warna: "bg-red-100 text-red-800", contoh: "اعْمَلُوْا / تَعْمَلُوْنَ", penjelasan: "Wawu sukun didahului huruf berharakat dhammah; dibaca panjang 2 harakat." },
+          { hukum: "Alif Lam Qamariyah (Izhar)", warna: "bg-amber-100 text-amber-800", contoh: "وَالْمُؤْمِنُوْنَ / الْغَيْبِ", penjelasan: "Alif lam bertemu huruf qamariyah (م / غ); huruf Lam dibaca jelas." },
+          { hukum: "Ikhfa Haqiqi", warna: "bg-blue-100 text-blue-800", contoh: "كُنْتُمْ تَعْمَلُوْنَ", penjelasan: "Nun sukun bertemu huruf Ta (ت); dibaca samar menuju makhraj Ta disertai dengung." }
+        ]
+      }
+    ];
+
+    let currentSurahIndex = 0;
+    let tajwidHighlightOn = true;
+    let isPlayingAudio = false;
+    let isRepeatAudio = false;
+    let audioInterval = null;
+
+    function selectSurah(idx) {
+      stopMurottalPlayback();
+      currentSurahIndex = idx;
+      const s = surahData[idx];
+      document.getElementById('audioTitle').textContent = s.title;
+      document.getElementById('arabicVerseText').innerHTML = s.arabicHTML;
+      document.getElementById('verseTranslation').textContent = s.translation;
+
+      // Update Tab styles
+      document.getElementById('surahTab1').className = idx === 0
+        ? 'px-5 py-3 rounded-2xl bg-emeraldbrand-700 text-white font-bold text-sm shadow-sm transition'
+        : 'px-5 py-3 rounded-2xl bg-slate-100 text-slate-700 hover:bg-emeraldbrand-50 font-bold text-sm transition';
+      document.getElementById('surahTab2').className = idx === 1
+        ? 'px-5 py-3 rounded-2xl bg-emeraldbrand-700 text-white font-bold text-sm shadow-sm transition'
+        : 'px-5 py-3 rounded-2xl bg-slate-100 text-slate-700 hover:bg-emeraldbrand-50 font-bold text-sm transition';
+
+      // Render Tajwid rule cards
+      document.getElementById('tajwidCardsGrid').innerHTML = s.tajwidRules.map(r => `
+        <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${r.warna}">${r.hukum}</span>
+            <span class="font-arab text-xl font-bold text-slate-900">${r.contoh}</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">${r.penjelasan}</p>
+        </div>
+      `).join('');
+    }
+
+    function toggleTajwidHighlight() {
+      tajwidHighlightOn = !tajwidHighlightOn;
+      const box = document.getElementById('verseDisplayContainer');
+      const btn = document.getElementById('toggleTajwidBtn');
+      if (tajwidHighlightOn) {
+        box.classList.add('tajwid-active');
+        btn.textContent = 'Aktif (ON)';
+        btn.className = 'px-3.5 py-1.5 rounded-xl bg-emeraldbrand-700 text-white text-xs font-bold transition';
+      } else {
+        box.classList.remove('tajwid-active');
+        btn.textContent = 'Nonaktif (OFF)';
+        btn.className = 'px-3.5 py-1.5 rounded-xl bg-slate-300 text-slate-800 text-xs font-bold transition';
+      }
+    }
+
+    function toggleMurottalPlayback() {
+      if (isPlayingAudio) {
+        stopMurottalPlayback();
+      } else {
+        startMurottalPlayback();
+      }
+    }
+
+    function startMurottalPlayback() {
+      isPlayingAudio = true;
+      document.getElementById('audioPlayerBox').classList.add('playing');
+      document.getElementById('playIcon').className = 'fa-solid fa-pause';
+      document.getElementById('audioSubtitle').textContent = 'Sedang memutar pelafalan ayat... Simak dan tirukan dengan tartil.';
+
+      // Play gentle Web Audio chime + SpeechSynthesis recitation guide
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(528, ctx.currentTime);
+          gain.gain.setValueAtTime(0.06, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.6);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.6);
+        }
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(surahData[currentSurahIndex].speechText);
+          utter.lang = 'id-ID';
+          utter.rate = 0.85;
+          utter.onend = () => {
+            if (isRepeatAudio && isPlayingAudio) {
+              startMurottalPlayback();
+            } else {
+              stopMurottalPlayback();
+            }
+          };
+          window.speechSynthesis.speak(utter);
+        } else {
+          audioInterval = setTimeout(() => {
+            if (isRepeatAudio && isPlayingAudio) startMurottalPlayback();
+            else stopMurottalPlayback();
+          }, 8000);
+        }
+      } catch (e) {
+        audioInterval = setTimeout(() => stopMurottalPlayback(), 6000);
+      }
+    }
+
+    function stopMurottalPlayback() {
+      isPlayingAudio = false;
+      document.getElementById('audioPlayerBox').classList.remove('playing');
+      document.getElementById('playIcon').className = 'fa-solid fa-play ml-0.5';
+      document.getElementById('audioSubtitle').textContent = 'Klik tombol Putar untuk menyimak pelafalan ayat secara tartil';
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      if (audioInterval) clearTimeout(audioInterval);
+    }
+
+    function toggleRepeatMode() {
+      isRepeatAudio = !isRepeatAudio;
+      document.getElementById('repeatLabel').textContent = isRepeatAudio ? 'Ulangi: Aktif' : 'Ulangi: Mati';
+      showToast(isRepeatAudio ? 'Mode pengulangan ayat diaktifkan' : 'Mode pengulangan ayat dimatikan');
+    }
+
+    // --- 3. DATA GALERI VIDEO PEMBELAJARAN ---
+    const videoData = [
+      {
+        id: 1,
+        kategori: "Al-Qur'an & Hadis • Fase E",
+        judul: "Etos Kerja & Fastabiqul Khairat bagi Lulusan SMK",
+        durasi: "06:15",
+        deskripsi: "Visualisasi penerapan QS. Al-Ma'idah/5: 48 dan QS. At-Taubah/9: 105 dalam budaya kerja industri (5R) dan praktik kejuruan.",
+        poin: [
+          "Niat kerja sebagai ibadah lillahi ta'ala",
+          "Disiplin waktu dan tanggung jawab di bengkel/laboratorium",
+          "Kompetisi sehat tanpa menjatuhkan rekan kerja",
+          "Menjaga kejujuran dan integritas profesional"
+        ]
+      },
+      {
+        id: 2,
+        kategori: "Fikih • Fase F",
+        judul: "Tata Cara Pengurusan Jenazah (Memandikan hingga Menyalatkan)",
+        durasi: "08:40",
+        deskripsi: "Panduan praktis fardhu kifayah pengurusan jenazah lengkap dengan bacaan takbir salat jenazah.",
+        poin: [
+          "Syarat dan adab memandikan jenazah",
+          "Ketentuan kain kafan (3 lapis laki-laki, 5 lapis perempuan)",
+          "Urutan 4 takbir salat jenazah dan doanya",
+          "Tata cara menguburkan jenazah sesuai sunnah"
+        ]
+      },
+      {
+        id: 3,
+        kategori: "Sejarah Peradaban Islam • Fase E",
+        judul: "Jejak Dakwah Damai Ulama Nusantara & Sulawesi Selatan",
+        durasi: "07:20",
+        deskripsi: "Kisah inspiratif penyebaran Islam melalui jalur perdagangan, pendidikan, dan kearifan lokal Nusantara.",
+        poin: [
+          "Peran Wali Songo dalam akulturasi budaya damai",
+          "Dakwah Datuk Ribandang, Datuk Patimang, dan Datuk Tiro di Sulsel",
+          "Nilai toleransi dan penghormatan terhadap adat setempat",
+          "Semangat literasi dan pendidikan pesantren"
+        ]
+      },
+      {
+        id: 4,
+        kategori: "Akhlak • Fase E",
+        judul: "Menjaga Kehormatan Diri & Bijak Bermedia Sosial",
+        durasi: "05:45",
+        deskripsi: "Kajian kontekstual remaja SMK dalam membentengi diri dari pergaulan bebas dan dampak negatif dunia digital.",
+        poin: [
+          "Memahami makna larangan mendekati zina (QS. Al-Isra': 32)",
+          "Menjaga etika komunikasi dan privasi di media sosial",
+          "Memilih lingkungan pergaulan dan ekstrakurikuler positif",
+          "Membangun orientasi masa depan yang gemilang"
+        ]
+      }
+    ];
+
+    function renderVideoGrid() {
+      document.getElementById('videoGrid').innerHTML = videoData.map(v => `
+        <div class="rounded-3xl border border-slate-200 bg-slate-50 overflow-hidden flex flex-col justify-between hover:border-emeraldbrand-600 transition shadow-sm">
+          <div>
+            <div onclick="openVideoModal(${v.id})" class="cursor-pointer relative h-44 bg-gradient-to-br from-emeraldbrand-800 via-teal-800 to-slate-900 p-6 flex flex-col justify-between text-white group">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-lg bg-white/15 text-xs font-semibold">${v.kategori}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-black/40 text-xs font-bold">${v.durasi}</span>
+              </div>
+              <div class="flex items-center justify-center my-auto">
+                <div class="w-14 h-14 rounded-full bg-goldbrand-500 text-slate-950 flex items-center justify-center text-xl shadow-lg group-hover:scale-110 transition">
+                  <i class="fa-solid fa-play ml-0.5"></i>
+                </div>
+              </div>
+            </div>
+            <div class="p-6 space-y-2">
+              <h3 class="font-bold text-lg text-slate-900">${v.judul}</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${v.deskripsi}</p>
+            </div>
+          </div>
+          <div class="px-6 pb-6">
+            <button onclick="openVideoModal(${v.id})" class="w-full py-3 rounded-xl bg-emeraldbrand-700 hover:bg-emeraldbrand-800 text-white font-bold text-xs sm:text-sm transition">
+              <i class="fa-solid fa-circle-play mr-1.5"></i> Putar Materi Video
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openVideoModal(id) {
+      const v = videoData.find(x => x.id === id);
+      if (!v) return;
+      document.getElementById('vidModalTag').textContent = v.kategori;
+      document.getElementById('vidModalTitle').textContent = v.judul;
+      document.getElementById('vidDurationBadge').textContent = `Durasi: ${v.durasi}`;
+      document.getElementById('vidSlideHeading').textContent = v.judul;
+      document.getElementById('vidSlideNarration').textContent = v.deskripsi;
+      document.getElementById('vidKeyPoints').innerHTML = v.poin.map((p, i) => `
+        <div class="p-3.5 rounded-xl bg-white/10 border border-white/15 text-xs sm:text-sm flex items-start gap-2.5">
+          <span class="w-6 h-6 rounded-lg bg-goldbrand-500 text-slate-950 font-bold flex items-center justify-center shrink-0">${i + 1}</span>
+          <span>${p}</span>
+        </div>
+      `).join('');
+      document.getElementById('videoModal').classList.remove('hidden');
+    }
+
+    function closeVideoModal() {
+      document.getElementById('videoModal').classList.add('hidden');
+    }
+
+    // --- 4. DATA KUIS INTERAKTIF (10 SOAL + PEMBAHASAN OTOMATIS) ---
+    const quizQuestions = [
+      {
+        tag: "QS. Al-Ma'idah/5: 48",
+        q: "Potongan ayat 'فَاسْتَبِقُوا الْخَيْرٰتِ' dalam QS. Al-Ma'idah/5: 48 mengandung perintah utama bagi umat Islam untuk...",
+        options: [
+          "Berlomba-lomba dalam berbuat kebaikan",
+          "Menunda pekerjaan hingga waktu luang",
+          "Mengutamakan kepentingan pribadi di atas kelompok",
+          "Menghindari persaingan dalam menuntut ilmu"
+        ],
+        answer: 0,
+        explanation: "Fastabiqul khairat artinya berlomba-lomba dan bersegera dalam melakukan berbagai kebaikan serta amal saleh."
+      },
+      {
+        tag: "QS. Al-Ma'idah/5: 48",
+        q: "Fungsi Al-Qur'an terhadap kitab-kitab suci yang diturunkan sebelumnya berdasarkan QS. Al-Ma'idah/5: 48 adalah sebagai mushaddiqan dan muhaiminan, yang berarti...",
+        options: [
+          "Penghapus dan pengubah seluruh sejarah",
+          "Pembenar dan batu ujian/penjaga kemurnian ajaran",
+          "Pelengkap aturan adat istiadat saja",
+          "Pengganti seluruh bahasa daerah"
+        ],
+        answer: 1,
+        explanation: "Mushaddiqan berarti membenarkan kitab-kitab sebelumnya, sedangkan muhaiminan berarti batu ujian dan penjaga keaslian ajaran tauhid."
+      },
+      {
+        tag: "QS. At-Taubah/9: 105",
+        q: "Berdasarkan QS. At-Taubah/9: 105, siapakah yang akan melihat dan menilai setiap amal pekerjaan manusia?",
+        options: [
+          "Hanya pimpinan perusahaan tempat bekerja",
+          "Allah Swt., Rasul-Nya, dan orang-orang mukmin",
+          "Teman sejawat di lingkungan sekolah saja",
+          "Malaikat pencatat amal tanpa diketahui manusia"
+        ],
+        answer: 1,
+        explanation: "QS. At-Taubah/9: 105 menegaskan: 'Bekerjalah kamu, maka Allah akan melihat pekerjaanmu, begitu juga Rasul-Nya dan orang-orang mukmin.'"
+      },
+      {
+        tag: "Ilmu Tajwid",
+        q: "Pada lafaz 'مِنْكُمْ' dan 'كُنْتُمْ' terdapat nun sukun bertemu huruf Kaf (ك) dan Ta (ت). Hukum bacaan tajwidnya adalah...",
+        options: [
+          "Izhar Halqi",
+          "Idgham Bighunnah",
+          "Ikhfa Haqiqi",
+          "Iqlab"
+        ],
+        answer: 2,
+        explanation: "Nun sukun atau tanwin bertemu huruf Kaf atau Ta dibaca samar (Ikhfa Haqiqi) disertai dengung sepanjang 2 harakat."
+      },
+      {
+        tag: "Studi Kasus Etos Kerja SMK",
+        q: "Rafi adalah siswa kelas X SMK yang sedang melaksanakan praktik bengkel. Saat guru pengawas keluar ruangan sebentar, Rafi tetap bekerja sesuai SOP keselamatan kerja dan tidak bermain ponsel. Sikap Rafi mencerminkan pengamalan...",
+        options: [
+          "Ri'ya agar dipuji teman sekelas",
+          "Etos kerja Islami dan ihsan (merasa diawasi Allah Swt.)",
+          "Sikap acuh tak acuh terhadap lingkungan",
+          "Taklid buta terhadap aturan"
+        ],
+        answer: 1,
+        explanation: "Bekerja jujur dan disiplin meski tanpa pengawasan manusia adalah wujud nyata pengamalan QS. At-Taubah/9: 105 dan sifat ihsan."
+      },
+      {
+        tag: "Ilmu Tajwid",
+        q: "Lafaz 'مُصَدِّقًا لِّمَا' mengandung tanwin fathah bertemu huruf Lam bertasydid (لّ). Cara membacanya adalah...",
+        options: [
+          "Dibaca jelas dengan dengung panjang",
+          "Melebur sempurna ke huruf Lam tanpa dengung (Idgham Bilaghunnah)",
+          "Memantul kuat seperti Qalqalah",
+          "Mengubah bunyi tanwin menjadi Mim"
+        ],
+        answer: 1,
+        explanation: "Tanwin bertemu huruf Lam (ل) atau Ra (ر) termasuk Idgham Bilaghunnah, yakni dilebur tanpa dengung."
+      },
+      {
+        tag: "Akidah • Syu'abul Iman",
+        q: "Tiga dimensi utama keimanan dalam konsep Syu'abul Iman meliputi...",
+        options: [
+          "Harta, jabatan, dan keturunan",
+          "Pembenaran hati, ikrar lisan, dan pengamalan anggota badan",
+          "Membaca, menulis, dan menghafal saja",
+          "Niat, rencana, dan angan-angan"
+        ],
+        answer: 1,
+        explanation: "Iman mencakup tashdiq bil qalbi (hati), iqrar bil lisan (ucapan), dan amal bil arkan (perbuatan nyata)."
+      },
+      {
+        tag: "Akhlak Remaja",
+        q: "Perintah 'وَلَا تَقْرَبُوا الزِّنٰى' dalam QS. Al-Isra'/17: 32 mengajarkan pelajar untuk...",
+        options: [
+          "Menjauhi segala pintu dan perantara yang dapat menjerumuskan pada perzinaan",
+          "Membatasi diri dari kegiatan ekstrakurikuler sekolah",
+          "Tidak berkomunikasi sama sekali dengan masyarakat",
+          "Mengabaikan etika penggunaan media sosial"
+        ],
+        answer: 0,
+        explanation: "Larangan 'jangan mendekati zina' bermakna menutup segala celah pergaulan bebas, tontonan negatif, dan interaksi yang melanggar batas syariat."
+      },
+      {
+        tag: "Sejarah Peradaban Islam",
+        q: "Penyebaran agama Islam di Sulawesi Selatan pada awal abad ke-17 berjalan damai berkat strategi dakwah kultural yang dipelopori oleh...",
+        options: [
+          "Datuk Ribandang, Datuk Patimang, dan Datuk Tiro",
+          "Sultan Agung dan Patih Gajah Mada",
+          "Ibnu Sina dan Al-Khawarizmi",
+          "Tariq bin Ziyad dan Musa bin Nushair"
+        ],
+        answer: 0,
+        explanation: "Tiga ulama bersaudara asal Minangkabau (Datuk Ribandang, Datuk Patimang, dan Datuk Tiro) menyebarkan Islam di Sulawesi Selatan dengan bijaksana."
+      },
+      {
+        tag: "Fikih Muamalah",
+        q: "Dalam transaksi jual beli atau wirausaha siswa SMK, prinsip 'antaradhin' (عَنْ تَرَاضٍ) memiliki arti...",
+        options: [
+          "Saling terpaksa demi mengejar keuntungan besar",
+          "Saling rela/suka sama suka tanpa paksaan dan penipuan",
+          "Menyembunyikan cacat produk kepada pembeli",
+          "Menetapkan bunga pinjaman berlipat ganda"
+        ],
+        answer: 1,
+        explanation: "Antaradhin berarti kerelaan kedua belah pihak dalam transaksi yang jujur, transparan, dan adil."
+      }
+    ];
+
+    let currentQIndex = 0;
+    let userAnswers = new Array(quizQuestions.length).fill(null);
+
+    function renderQuizQuestion() {
+      const q = quizQuestions[currentQIndex];
+      document.getElementById('quizProgressLabel').textContent = `Soal ${currentQIndex + 1} dari ${quizQuestions.length}`;
+      document.getElementById('quizProgressBar').style.width = `${((currentQIndex + 1) / quizQuestions.length) * 100}%`;
+      document.getElementById('questionTag').textContent = q.tag;
+      document.getElementById('questionText').textContent = `${currentQIndex + 1}. ${q.q}`;
+
+      const selected = userAnswers[currentQIndex];
+      const letters = ['A', 'B', 'C', 'D'];
+
+      document.getElementById('optionsContainer').innerHTML = q.options.map((opt, idx) => {
+        let btnStyle = 'bg-white border-slate-200 hover:border-emeraldbrand-600 text-slate-800';
+        if (selected !== null) {
+          if (idx === q.answer) {
+            btnStyle = 'bg-green-50 border-green-600 text-green-900 font-bold';
+          } else if (idx === selected && selected !== q.answer) {
+            btnStyle = 'bg-red-50 border-red-500 text-red-900';
+          } else {
+            btnStyle = 'bg-white border-slate-200 opacity-70';
+          }
+        }
+        return `
+          <button onclick="selectQuizOption(${idx})" ${selected !== null ? 'disabled' : ''} class="w-full text-left p-4 rounded-2xl border-2 ${btnStyle} transition flex items-center gap-3">
+            <span class="w-8 h-8 rounded-xl bg-slate-100 text-slate-800 font-extrabold text-xs flex items-center justify-center shrink-0">${letters[idx]}</span>
+            <span class="text-sm sm:text-base">${opt}</span>
+          </button>
+        `;
+      }).join('');
+
+      const fb = document.getElementById('feedbackBanner');
+      if (selected !== null) {
+        fb.classList.remove('hidden');
+        if (selected === q.answer) {
+          fb.className = 'p-4 rounded-2xl bg-green-100/80 border border-green-300 text-green-900 text-xs sm:text-sm';
+          fb.innerHTML = `<strong><i class="fa-solid fa-circle-check mr-1"></i> Jawaban Benar!</strong> ${q.explanation}`;
+        } else {
+          fb.className = 'p-4 rounded-2xl bg-amber-100/80 border border-amber-300 text-amber-950 text-xs sm:text-sm';
+          fb.innerHTML = `<strong><i class="fa-solid fa-circle-info mr-1"></i> Pembahasan:</strong> ${q.explanation}`;
+        }
+      } else {
+        fb.classList.add('hidden');
+      }
+
+      document.getElementById('prevQBtn').disabled = currentQIndex === 0;
+      document.getElementById('nextQBtn').innerHTML = currentQIndex === quizQuestions.length - 1
+        ? `Lihat Skor Akhir <i class="fa-solid fa-flag-checkered ml-1"></i>`
+        : `Selanjutnya <i class="fa-solid fa-chevron-right ml-1"></i>`;
+    }
+
+    function selectQuizOption(idx) {
+      if (userAnswers[currentQIndex] !== null) return;
+      userAnswers[currentQIndex] = idx;
+      renderQuizQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentQIndex > 0) {
+        currentQIndex--;
+        renderQuizQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (userAnswers[currentQIndex] === null) {
+        showToast('Silakan pilih salah satu jawaban terlebih dahulu!');
+        return;
+      }
+      if (currentQIndex < quizQuestions.length - 1) {
+        currentQIndex++;
+        renderQuizQuestion();
+      } else {
+        showFinalQuizScore();
+      }
+    }
+
+    function showFinalQuizScore() {
+      let correctCount = 0;
+      quizQuestions.forEach((q, i) => {
+        if (userAnswers[i] === q.answer) correctCount++;
+      });
+      const score = Math.round((correctCount / quizQuestions.length) * 100);
+      document.getElementById('quizQuestionCard').classList.add('hidden');
+      document.getElementById('quizResultCard').classList.remove('hidden');
+      document.getElementById('finalScoreText').textContent = `${score} / 100`;
+      document.getElementById('finalGradeMessage').textContent = score >= 80
+        ? `Alhamdulillah! Kamu menjawab benar ${correctCount} dari ${quizQuestions.length} soal dan telah melampaui KKTP (80). Pertahankan semangat fastabiqul khairat!`
+        : `Kamu menjawab benar ${correctCount} dari ${quizQuestions.length} soal. Silakan pelajari kembali Katalog E-Modul & Pojok Tajwid lalu ulangi kuis untuk mencapai KKTP (80).`;
+    }
+
+    function resetQuiz() {
+      currentQIndex = 0;
+      userAnswers = new Array(quizQuestions.length).fill(null);
+      document.getElementById('quizResultCard').classList.add('hidden');
+      document.getElementById('quizQuestionCard').classList.remove('hidden');
+      renderQuizQuestion();
+    }
+
+    // Fullscreen Quiz Mode Toggle
+    let isQuizFullscreen = false;
+    function toggleQuizFullscreen() {
+      isQuizFullscreen = !isQuizFullscreen;
+      const wrapper = document.getElementById('quizWrapper');
+      const icon = document.getElementById('fullscreenIcon');
+      const text = document.getElementById('fullscreenBtnText');
+
+      if (isQuizFullscreen) {
+        wrapper.classList.add('quiz-fullscreen');
+        icon.className = 'fa-solid fa-compress';
+        text.textContent = 'Keluar Mode Layar Penuh';
+      } else {
+        wrapper.classList.remove('quiz-fullscreen');
+        icon.className = 'fa-solid fa-expand';
+        text.textContent = 'Buka Kuis Mode Layar Penuh';
+      }
+    }
+
+    function exitFullscreenIfActive() {
+      if (isQuizFullscreen) toggleQuizFullscreen();
+    }
+
+    // --- 5. LKPD & REFLECTION HANDLERS ---
+    function downloadLKPD(num) {
+      const templates = {
+        1: "LKPD 1: EKSPLORASI HUKUM TAJWID\nSatuan Pendidikan: SMKN 2 Luwu Timur\nMata Pelajaran: PAI & Budi Pekerti (Fase E)\nPetunjuk: Buka Pojok Murottal & Tajwid di RUANG NGAJI.ID, simak QS. Al-Ma'idah/5: 48 dan QS. At-Taubah/9: 105, lalu tuliskan 5 contoh hukum bacaan tajwid beserta alasannya.",
+        2: "LKPD 2: ANALISIS ETOS KERJA ISLAMI KONTEKSTUAL SMK\nSatuan Pendidikan: SMKN 2 Luwu Timur\nPetunjuk: Baca E-Modul Fase E dan tonton video pembelajaran, lalu diskusikan bersama kelompok bagaimana penerapan prinsip fastabiqul khairat dan QS. At-Taubah/9: 105 dalam budaya kerja industri (5R).",
+        3: "LKPD 3: PROYEK POSTER DIGITAL & JURNAL IBADAH\nSatuan Pendidikan: SMKN 2 Luwu Timur\nPetunjuk: Buatlah poster infografis ajakan kompetisi dalam kebaikan menggunakan Canva Education dan isi refleksi pembelajaran pada portal RUANG NGAJI.ID."
+      };
+      triggerFileDownload(`LKPD_${num}_PAI_RUANG_NGAJI_ID.txt`, templates[num]);
+      showToast(`File LKPD ${num} berhasil diunduh!`);
+    }
+
+    function submitReflection(e) {
+      e.preventDefault();
+      const name = document.getElementById('refName').value.trim();
+      const cls = document.getElementById('refClass').value.trim();
+      const note = document.getElementById('refNote').value.trim();
+      if (!name || !cls || !note) return;
+
+      const list = document.getElementById('reflectionList');
+      const item = document.createElement('div');
+      item.className = 'p-3 rounded-xl bg-amber-50/80 border border-amber-200 text-xs';
+      item.innerHTML = `<span class="font-bold text-emeraldbrand-800">${escapeHTML(name)} (${escapeHTML(cls)})</span>: <span class="text-slate-700">"${escapeHTML(note)}"</span>`;
+      list.prepend(item);
+
+      document.getElementById('reflectionForm').reset();
+      showToast('Terima kasih! Refleksi pembelajaranmu berhasil disimpan.');
+    }
+
+    // --- 6. POJOK GURU & NAVIGATION UTILITIES ---
+    function downloadTeacherDoc(docName) {
+      const text = `PERANGKAT PEMBELAJARAN KURIKULUM MERDEKA\nPortal: RUANG NGAJI.ID\nSatuan Pendidikan: SMKN 2 Luwu Timur\nGuru Pengembang: Lilingilasari Nopianti, S.Pd.I\nDokumen: ${docName.replace(/_/g, ' ')}\nTahun Pelajaran: 2026/2027\n\nDokumen ini terintegrasi dengan portal bahan ajar digital RUANG NGAJI.ID untuk mendukung pembelajaran berdiferensiasi pada 5 Elemen PAI.`;
+      triggerFileDownload(`${docName}_SMKN2_LuwuTimur.txt`, text);
+      showToast(`Dokumen ${docName.replace(/_/g, ' ')} berhasil diunduh!`);
+    }
+
+    function copyPortalLink() {
+      const dummyInput = document.createElement('input');
+      dummyInput.value = window.location.href;
+      document.body.appendChild(dummyInput);
+      dummyInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(dummyInput);
+      showToast('Tautan portal RUANG NGAJI.ID berhasil disalin!');
+    }
+
+    function navigateTo(sectionId) {
+      const el = document.getElementById(sectionId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      // Highlight active nav button
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.nav === sectionId) {
+          btn.className = 'nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold bg-emeraldbrand-700 text-white transition';
+        } else {
+          btn.className = 'nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-emeraldbrand-50 hover:text-emeraldbrand-700 transition';
+        }
+      });
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function triggerFileDownload(filename, textContent) {
+      const blob = new Blob([textContent], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastMessage').textContent = msg;
+      box.classList.remove('hidden');
+      setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3200);
+    }
+
+    function escapeHTML(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    // Initialize all interactive sections on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderEmodulGrid();
+      selectSurah(0);
+      renderVideoGrid();
+      renderQuizQuestion();
+    });
+  </script>
+</body>
+</html>
